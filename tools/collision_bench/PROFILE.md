@@ -72,9 +72,14 @@ full-contact build variants.
 | Rumoca native call with link-time optimization | 15.0 | 69.4 |
 
 Forcing typed calls to inline in this full-contact probe put sphere–sphere
-at 13.1–13.3 ns against MuJoCo at 14.9–15.4 ns in the same runs. The
-sphere–box results remained slower and varied with host load. The fixed
-box orientation and the gap-only output expose opportunities to
+at 13.1–13.3 ns against MuJoCo at 14.9–15.4 ns in one pair of runs.
+A later, slower pair put both at about 25 ns. The MuJoCo wheel uses AVX
+instructions where GCC's generic target emits SSE2. Compiling the inlined
+full-contact path with `-march=native` brought the slower rerun's box probe
+from 54–57 ns to 39–44 ns, with MuJoCo at 35 ns. It did not consistently
+improve the FMI LTO path. All native-ISA output files matched their
+generic-target counterparts byte for byte. The fixed box orientation
+and the gap-only output expose opportunities to
 specialize nested calls from checked Modelica constants and output
 dependencies. A compiler transformation needs to preserve assertions,
 out-of-range handling, and requests for complete witnesses.
