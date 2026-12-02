@@ -1,24 +1,29 @@
 # modelica_models
 
-[![Modelica library checks](https://github.com/CogniPilot/modelica_models/actions/workflows/ci.yml/badge.svg)](https://github.com/CogniPilot/modelica_models/actions/workflows/ci.yml)
+> [!IMPORTANT]
+> This repository is archived. The Modelica libraries now live in
+> [CogniPilot/rumoca/modelica](https://github.com/CogniPilot/rumoca/tree/main/modelica).
 
-This project badge reports repository CI; it is not a Modelica Association
-certification. The checked rules and their MSL rationale are documented in
-[CONTRIBUTING.md](CONTRIBUTING.md).
+The Rumoca monorepo releases the Numerics and Robotics libraries alongside the
+compiler. Rumoca defines its solvers in the Modelica Numerics library and uses
+the same solver code across multiple backends, removing the dependency on
+external solver libraries.
+
+## Archived project overview
 
 Reusable Modelica building blocks for rigid-body simulation, estimation,
 control, and verification.
 
-Browse the [Modelica library reference](https://cognipilot.github.io/modelica_models/)
+Browse the [archived Modelica reference](https://cognipilot.github.io/modelica_models/reference.html)
 for package and component help, public API tables and browsable source with
 definition links. The [project guides](docs/README.md) cover validation commands
 and consumer exports.
 
-This repository is the aerospace engineering workspace for CogniPilot vehicle
-development. Vehicle physics, flight-control source models, named vehicle
-parameterizations, avionics-facing plant interfaces, missions, and
-qualification criteria live here. Firmware repositories consume exported
-artifacts; they do not own alternate copies of these models.
+This repository served as the aerospace engineering workspace for CogniPilot
+vehicle development. Its history includes vehicle physics, flight-control source
+models, named vehicle parameterizations, avionics-facing plant interfaces,
+missions, and qualification criteria. Firmware repositories consumed exported
+artifacts from these models.
 
 ## Layout
 

@@ -1,6 +1,6 @@
 # Publish the Modelica reference
 
-The [online reference](https://cognipilot.github.io/modelica_models/) is generated
+The [archived online reference](https://cognipilot.github.io/modelica_models/reference.html) was generated
 from `Documentation(info=...)` HTML in the public Modelica package trees. Edit
 those annotations to change library help. Class pages also expose the original
 parameter, input, output and implementation declarations, nested members and
@@ -22,11 +22,9 @@ fixtures and tooling directories are excluded. This generator extracts named
 classes and their own documentation annotations; it does not flatten inherited
 interfaces or evaluate Modelica expressions.
 
-The `Modelica documentation` workflow validates extraction and builds the site
-on pull requests. Pushes to `main` also upload and deploy the site using the
-official GitHub Pages actions. In repository Settings → Pages, select **GitHub
-Actions** as the build source. Generated HTML is a workflow artifact, never a
-second editable API reference in Git.
+The `Modelica documentation` workflow builds with `--archive`, which redirects
+the home page to the Rumoca monorepo and publishes the historical overview at
+`reference.html`. The generated HTML is a GitHub Pages workflow artifact.
 
 Each class has **Documentation**, **View source** and **Download .mo** links.
 Source pages show complete files with stable `#L<number>` anchors, syntax

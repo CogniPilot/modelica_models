@@ -23,6 +23,7 @@ KINDS = {
     "type",
 }
 SOURCE_URL = "https://github.com/CogniPilot/modelica_models/blob/main/"
+RUMOCA_MODELICA_URL = "https://github.com/CogniPilot/rumoca/tree/main/modelica"
 
 
 @dataclass
@@ -543,7 +544,7 @@ def api_table(declarations: list[Declaration], owner: str, names: set[str]) -> s
     )
 
 
-def build(root: Path, output: Path) -> int:
+def build(root: Path, output: Path, *, archive: bool = False) -> int:
     classes = []
     sources = {}
     raw_sources = {}
@@ -589,8 +590,15 @@ def build(root: Path, output: Path) -> int:
         footer += " · " + " · ".join(credits)
     footer += "</footer>"
     top = sorted(n for n in names if "." not in n)
+    overview = "reference.html" if archive else "index.html"
+    archive_notice = (
+        '<p>This reference is archived. The libraries have moved to '
+        f'<a href="{RUMOCA_MODELICA_URL}">CogniPilot/rumoca/modelica</a>.</p>'
+        if archive
+        else ""
+    )
     nav = (
-        '<nav aria-label="Packages"><a href="index.html">Overview</a>'
+        f'<nav aria-label="Packages"><a href="{overview}">Overview</a>'
         + "".join(f'<a href="{n}.html">{n}</a>' for n in top)
         + "</nav>"
     )
@@ -602,11 +610,12 @@ def build(root: Path, output: Path) -> int:
             "<title>" + html.escape(title) + "</title>"
             '<link rel="stylesheet" href="style.css">'
             '<script src="reference.js" defer></script></head><body><header>'
-            '<a class="brand" href="index.html"><img src="cognipilot-logo.svg" '
+            f'<a class="brand" href="{overview}"><img src="cognipilot-logo.svg" '
             'width="200" alt="CogniPilot"></a>'
             '<p class="eyebrow">MODELICA LIBRARY · ENGINEERING REFERENCE</p>'
+            + archive_notice
             + nav
-            + '<form class="quick-search" action="index.html" role="search">'
+            + f'<form class="quick-search" action="{overview}" role="search">'
             '<label for="quick-search">Find documentation or source</label>'
             '<input id="quick-search" name="q" type="search" placeholder="Search classes…">'
             "</form></header><main>" + body + "</main>" + footer + "</body></html>"
@@ -718,7 +727,19 @@ def build(root: Path, output: Path) -> int:
         + entries
         + "</ul></details>"
     )
-    (output / "index.html").write_text(page("Modelica library reference", body))
+    (output / overview).write_text(page("Modelica library reference", body))
+    if archive:
+        (output / "index.html").write_text(
+            '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width,initial-scale=1">'
+            '<title>Modelica libraries have moved</title>'
+            f'<meta http-equiv="refresh" content="0; url={RUMOCA_MODELICA_URL}">'
+            f'<link rel="canonical" href="{RUMOCA_MODELICA_URL}">'
+            '</head><body><h1>Modelica libraries have moved</h1>'
+            f'<p>Visit <a href="{RUMOCA_MODELICA_URL}">CogniPilot/rumoca/modelica</a>.</p>'
+            f'<p><a href="{overview}">Archived library reference</a></p></body></html>',
+            encoding="utf-8",
+        )
     return len(classes)
 
 
@@ -730,9 +751,13 @@ def main() -> None:
     parser.add_argument(
         "--output", type=Path, required=True, help="Dedicated generated site directory"
     )
+    parser.add_argument(
+        "--archive", action="store_true", help="Redirect the homepage to Rumoca"
+    )
     args = parser.parse_args()
+    count = build(args.root.resolve(), args.output.resolve(), archive=args.archive)
     print(
-        f"Published {build(args.root.resolve(), args.output.resolve())} Modelica classes to {args.output}"
+        f"Published {count} Modelica classes to {args.output}"
     )
 
 
